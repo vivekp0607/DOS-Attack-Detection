@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoS Attack Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🚨 DoS Attack Detection</h1>
+    <p class="subtitle">Machine Learning Based Network Security System</p>
+
+    <form action="/predict" method="post">
+
+        <!-- Duration -->
+        <label>Connection Duration (seconds)</label>
+        <input type="number" step="any" name="duration" placeholder="Enter duration" required>
+
+        <!-- Protocol -->
+        <label>Network Protocol</label>
+        <select name="protocol_type" required>
+            <option value="">Select Protocol</option>
+            <option value="tcp">TCP</option>
+            <option value="udp">UDP</option>
+            <option value="icmp">ICMP</option>
+        </select>
+
+        <!-- Service -->
+        <label>Target Service</label>
+        <select name="service" required>
+            <option value="">Select Service</option>
+            <option value="http">HTTP</option>
+            <option value="ftp">FTP</option>
+            <option value="smtp">SMTP</option>
+            <option value="domain_u">DNS</option>
+        </select>
+
+        <!-- Connection Status -->
+        <label>Connection Status</label>
+        <select name="connection_status" required>
+            <option value="">Select Status</option>
+            <option value="SF">Successful Connection</option>
+            <option value="S0">No Response</option>
+            <option value="REJ">Rejected</option>
+        </select>
+
+        <!-- Bytes -->
+        <label>Client Data Sent (Bytes)</label>
+        <input type="number" step="any" name="client_data_sent" placeholder="Enter bytes sent" required>
+
+        <label>Server Data Returned (Bytes)</label>
+        <input type="number" step="any" name="server_data_received" placeholder="Enter bytes received" required>
+
+        <!-- Button -->
+        <button type="submit">Predict</button>
+
+    </form>
+
+    <!-- Output -->
+    {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
